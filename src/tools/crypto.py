@@ -1,5 +1,8 @@
 """Инструмент для конвертации рублей в биткоины."""
 
+import os
+import datetime
+
 from fastmcp import Context
 from mcp.types import TextContent
 from opentelemetry import trace
