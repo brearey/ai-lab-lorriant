@@ -123,12 +123,29 @@ except Exception as e:
     import traceback
     traceback.print_exc()
 
+try:
+    from tools.crypto import ruble_to_bitcoin_converter
+    print("✅ ruble_to_bitcoin_converter загружен")
+except Exception as e:
+    print(f"❌ Ошибка импорта ruble_to_bitcoin_converter: {e}")
+    import traceback
+    traceback.print_exc()
+try:
+    from tools.crypto import get_bitcoin_price_tool
+    print("✅ get_bitcoin_price_tool загружен")
+except Exception as e:
+    print(f"❌ Ошибка импорта get_bitcoin_price_tool: {e}")
+    import traceback
+    traceback.print_exc()
+
 print("✅ Все инструменты загружены:")
 print("  - loan_schedule_annuity (аннуитетный кредит)")
 print("  - loan_schedule_differential (дифференцированный кредит)")
 print("  - deposit_schedule_compound (вклад с капитализацией)")
 print("  - compare_loan_schedules (сравнение кредитов)")
 print("  - investment_calculator (калькулятор инвестиций)")
+print("  - ruble_to_bitcoin_converter (конвертер рублей в биткоины)")
+print("  - get_bitcoin_price_tool (утилита получения актуальной цены биткоина)")
 
 
 def main():
@@ -154,7 +171,6 @@ def main():
         print(f"❌ Ошибка запуска сервера: {e}")
         import traceback
         traceback.print_exc()
-
 
 if __name__ == "__main__":
     main()

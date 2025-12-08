@@ -16,6 +16,7 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http",
     "python-dotenv",
     "httpx",
+    "coingecko_sdk"
 ]
 
 [project.optional-dependencies]
