@@ -1,0 +1,28 @@
+include .env
+REGISTRY_URI := "lorriant.cr.cloud.ru"
+REPO_NAME := "mcp-finance-repo"
+IMAGE_NAME := "mcp-finance"
+
+all: build run
+
+build:
+	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) .
+
+run:
+	sudo docker run --rm -p $(PORT):$(PORT) -e PORT=$(PORT) $(IMAGE_NAME)
+
+login:
+	sudo docker login $(REGISTRY_URI) -u $(CLOUDRU_KEY_ID) -p $(CLOUDRU_KEY_SECRET)
+
+tag:
+	sudo docker tag $(IMAGE_NAME):latest $(REGISTRY_URI)/$(REPO_NAME):$(VERSION)
+
+push:
+	sudo docker push $(REGISTRY_URI)/$(REPO_NAME):$(VERSION)
+
+debug:
+	@echo $(VERSION)
+	@echo $(REGISTRY_URI)
+	@echo $(PORT)
+	@echo $(CLOUDRU_KEY_ID)
+	@echo $(CLOUDRU_KEY_SECRET)
