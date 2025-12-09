@@ -1,6 +1,6 @@
 # Pushing to cloud.ru
 1. make login
-2. make build
+2. make rebuild
 3. On .env file version + 1
 4. make tag
 5. make push
