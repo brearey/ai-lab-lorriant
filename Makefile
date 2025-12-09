@@ -6,7 +6,7 @@ IMAGE_NAME := "mcp-finance"
 all: build run
 
 build:
-	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) .
+	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) --no-cache .
 
 run:
 	sudo docker run --rm -p $(PORT):$(PORT) -e PORT=$(PORT) $(IMAGE_NAME)
@@ -19,6 +19,10 @@ tag:
 
 push:
 	sudo docker push $(REGISTRY_URI)/$(REPO_NAME):$(VERSION)
+
+clean:
+	sudo docker rmi mcp-finance
+	sudo docker builder prune -f
 
 debug:
 	@echo $(VERSION)
