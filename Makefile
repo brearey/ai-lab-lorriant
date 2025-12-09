@@ -26,6 +26,9 @@ tag:
 push:
 	sudo docker push $(REGISTRY_URI)/$(REPO_NAME):$(VERSION)
 
+inspector:
+	npx @modelcontextprotocol/inspector
+
 clean:
 	sudo docker rmi mcp-finance
 	sudo docker builder prune -f

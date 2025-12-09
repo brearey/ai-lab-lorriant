@@ -137,6 +137,13 @@ except Exception as e:
     print(f"❌ Ошибка импорта get_bitcoin_price_tool: {e}")
     import traceback
     traceback.print_exc()
+try:
+    from tools.coin_history import get_coin_history_tool
+    print("✅ get_coin_history_tool загружен")
+except Exception as e:
+    print(f"❌ Ошибка импорта get_coin_history_tool: {e}")
+    import traceback
+    traceback.print_exc()
 
 print("✅ Все инструменты загружены:")
 print("  - loan_schedule_annuity (аннуитетный кредит)")
@@ -146,6 +153,7 @@ print("  - compare_loan_schedules (сравнение кредитов)")
 print("  - investment_calculator (калькулятор инвестиций)")
 print("  - ruble_to_bitcoin_converter (конвертер рублей в биткоины)")
 print("  - get_bitcoin_price_tool (утилита получения актуальной цены биткоина)")
+print("  - get_coin_history_tool (Получить исторические данные криптовалюты в диапазоне времени)")
 
 
 def main():
