@@ -1,12 +1,14 @@
 include .env
-REGISTRY_URI := "cloudru-changellenge.cr.cloud.ru"
-REPO_NAME := "mcp-repo"
+REGISTRY_URI := "lorriant.cr.cloud.ru"
+REPO_NAME := "mcp-finance-repo"
 IMAGE_NAME := "mcp-finance"
 
 all: build run
 
 build:
 	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) --no-cache .
+
+rebuild: clean build
 
 run:
 	sudo docker run --rm -p $(PORT):$(PORT) -e PORT=$(PORT) $(IMAGE_NAME)
