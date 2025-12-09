@@ -30,6 +30,9 @@ clean:
 	sudo docker rmi mcp-finance
 	sudo docker builder prune -f
 
+btc:
+	curl "https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids=bitcoin&x_cg_demo_api_key=$(COINGECKO_API_KEY)"
+
 debug:
 	@echo $(VERSION)
 	@echo $(REGISTRY_URI)
