@@ -13,6 +13,12 @@ from mcp_instance import mcp
 from metrics import TOOL_CALLS, CALCULATION_ERRORS, API_CALLS
 from .utils import ToolResult, format_calculation_result
 
+# Third-party
+from dotenv import load_dotenv, find_dotenv
+
+# Load environment variables
+load_dotenv(find_dotenv())
+
 tracer = trace.get_tracer(__name__)
 
 # Константы

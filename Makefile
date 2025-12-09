@@ -1,6 +1,6 @@
 include .env
-REGISTRY_URI := "lorriant.cr.cloud.ru"
-REPO_NAME := "mcp-finance-repo"
+REGISTRY_URI := "cloudru-changellenge.cr.cloud.ru"
+REPO_NAME := "mcp-repo"
 IMAGE_NAME := "mcp-finance"
 
 all: build run
