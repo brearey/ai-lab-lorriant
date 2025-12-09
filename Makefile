@@ -3,7 +3,7 @@ REGISTRY_URI := "lorriant.cr.cloud.ru"
 REPO_NAME := "mcp-finance-repo"
 IMAGE_NAME := "mcp-finance"
 
-all: build run
+all: rebuild run
 
 build:
 	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) --no-cache .
@@ -12,6 +12,10 @@ rebuild: clean build
 
 run:
 	sudo docker run --rm -p $(PORT):$(PORT) -e PORT=$(PORT) $(IMAGE_NAME)
+
+# restart from cache
+rerun:
+	sudo docker buildx build --platform linux/amd64 -t $(IMAGE_NAME) . && sudo docker run --rm -p $(PORT):$(PORT) -e PORT=$(PORT) $(IMAGE_NAME)
 
 login:
 	sudo docker login $(REGISTRY_URI) -u $(CLOUDRU_KEY_ID) -p $(CLOUDRU_KEY_SECRET)

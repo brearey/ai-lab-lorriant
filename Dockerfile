@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y \
     && pip install --no-cache-dir uv
 
 # Копируем файлы конфигурации uv сначала для лучшего кеширования Docker слоев
+COPY .env ./
 COPY pyproject.toml ./
 COPY README.md ./
 

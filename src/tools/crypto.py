@@ -33,15 +33,15 @@ def get_bitcoin_price() -> float:
         API_KEY = os.getenv("COINGECKO_API_KEY", "")
         
         client = Coingecko(
-            demo_api_key=API_KEY if API_KEY else None,
-            environment="demo" if not API_KEY else "production",
+            demo_api_key=API_KEY,
+            environment="demo",
         )
 
         price_data = client.simple.price.get(
             vs_currencies="usd",
             ids="bitcoin",
         )
-        return price_data["bitcoin"]["usd"]
+        return price_data["bitcoin"].usd
     except Exception as e:
         # Если не удалось получить актуальный курс, используем запасной вариан
         fallback_price = float(os.getenv("BITCOIN_FALLBACK_PRICE", "45000.0"))
