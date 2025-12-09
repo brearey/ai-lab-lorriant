@@ -37,8 +37,7 @@ def get_bitcoin_price() -> float:
         )
         return price_data["bitcoin"]["usd"]
     except Exception as e:
-        # Если не удалось получить актуальный курс, используем запасной вариант
-        import os
+        # Если не удалось получить актуальный курс, используем запасной вариан
         fallback_price = float(os.getenv("BITCOIN_FALLBACK_PRICE", "45000.0"))
         print(f"⚠️ Не удалось получить актуальный курс биткоина, используем запасной: {fallback_price} USD. Ошибка: {e}")
         return fallback_price
